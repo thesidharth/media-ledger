@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'; connect-src 'none'">
+  <title>Media Ledger</title>
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="core.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M9 9a3 3 0 1 1 4.2 2.75Q12 12.4 12 14m0 3h.01"/></symbol>
+    <symbol id="trash" viewBox="0 0 24 24"><path d="M3 6h18M9 6V3h6v3M5.5 6l1 14c0 .6.5 1 1 1h9a1 1 0 0 0 1-1l1-14M10 10v7m4-7v7"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4c0 1 .7 1.5 1.5 1.5h13c1 0 1.5-.5 1.5-1.5v-4"/></symbol>
+    <symbol id="file" viewBox="0 0 24 24"><path d="M5 5a2 2 0 0 1 2-2h7l5 5v11a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2zM13 3v6h6"/></symbol>
+    <symbol id="add" viewBox="0 0 24 24"><use href="#file"/><path d="M9 14h6m-3-3v6"/></symbol>
+    <symbol id="folder" viewBox="0 0 24 24"><path d="M2 7V5a1.5 1.5 0 0 1 1.5-1.5h6L12 6h8a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2z"/></symbol>
+    <symbol id="stack" viewBox="0 0 24 24"><path d="m12 2 10 5-10 5L2 7zM2 12l10 5 10-5M2 17l10 5 10-5"/></symbol>
+    <symbol id="disk" viewBox="0 0 24 24"><rect x="2" y="12" width="20" height="8" rx="2"/><path d="m2.3 13 3-8Q5.6 4 7 4h10q1.4 0 1.7 1l3 8M6 16h.01M10 16h.01"/></symbol>
+    <symbol id="Video" viewBox="0 0 24 24"><rect x="2" y="6" width="14" height="13" rx="2.5"/><path d="m16 10 6-3v11l-6-3z"/></symbol>
+    <symbol id="Image" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m4 19 5-5 3 3 5-6 4 4"/></symbol>
+    <symbol id="Audio" viewBox="0 0 24 24"><path d="M3 10v4m4.5-8v12M12 2v20m4.5-15v10m4.5-8v6"/></symbol>
+    <symbol id="Other" viewBox="0 0 24 24"><use href="#file"/><path d="M9 13h6m-6 4h4"/></symbol>
+    <symbol id="search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></symbol>
+    <symbol id="chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M12 20V4m-6 6 6-6 6 6"/></symbol>
+    <symbol id="sort" viewBox="0 0 24 24"><path d="m8 9 4-5 4 5m-8 6 4 5 4-5"/></symbol>
+    <symbol id="x" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+    <symbol id="list" viewBox="0 0 24 24"><path d="M9 6h12M9 12h12M9 18h12M3 6h.5M3 12h.5M3 18h.5"/></symbol>
+    <symbol id="filter" viewBox="0 0 24 24"><path d="M3 7h4m4 0h10M3 17h10m4 0h4"/><circle cx="9" cy="7" r="2"/><circle cx="15" cy="17" r="2"/></symbol>
+  </svg>
+  <header>
+    <div class="wrap bar">
+      <div class="brand"><img src="mark.svg" width="36" height="36" alt="">Media Ledger</div>
+      <div class="utilities">
+        <span class="local">Local only</span>
+        <button id="guide" class="plain" aria-label="How it works" aria-haspopup="dialog"><svg><use href="#help"/></svg><span>How it works</span></button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="heading">
+      <h1>File inventory</h1>
+      <div class="actions">
+        <button id="clear" class="plain" disabled aria-haspopup="dialog"><svg><use href="#trash"/></svg>Clear all</button>
+        <button id="export" disabled><svg><use href="#down"/></svg>Export CSV</button>
+      </div>
+    </div>
+    <section id="drop" aria-labelledby="prompt">
+      <img src="folder.svg" class="art" width="220" height="114" alt="">
+      <h2 id="prompt">Drop files or folders here</h2>
+      <div class="choices">
+        <button class="primary" id="choose"><svg><use href="#add"/></svg>Choose files</button>
+        <button id="directory"><svg><use href="#folder"/></svg>Choose folder</button>
+      </div>
+      <input type="file" id="files" multiple hidden>
+      <input type="file" id="folders" webkitdirectory multiple hidden>
+    </section>
+    <div class="notice" id="progress" hidden><span id="status" role="status"></span><button class="plain" id="cancel">Cancel</button></div>
+    <div class="notice" id="notice" hidden><span id="message" role="alert"></span><button class="plain" id="dismiss" aria-label="Dismiss"><svg><use href="#x"/></svg></button></div>
+    <section class="card stats" id="stats" aria-label="Inventory totals and type filters">
+      <div class="metric"><span class="tile total"><svg><use href="#stack"/></svg></span><div>Total files<strong id="count">0</strong></div></div>
+      <div class="metric"><span class="tile storage"><svg><use href="#disk"/></svg></span><div>Total size<strong id="bytes">0 B</strong></div></div>
+    </section>
+    <section class="card results" aria-label="Files">
+      <div class="toolbar">
+        <label class="search">
+          <svg><use href="#search"/></svg>
+          <input type="search" id="query" placeholder="Search names or paths" aria-label="Search names or paths" aria-keyshortcuts="/">
+          <kbd>/</kbd>
+        </label>
+        <label class="select format">
+          <svg><use href="#filter"/></svg>
+          <select id="format" aria-label="Filter by file extension"><option>All formats</option></select>
+          <svg><use href="#chevron"/></svg>
+        </label>
+        <label class="select mobile-sort">
+          <select id="sortBy" aria-label="Sort files"></select>
+          <svg><use href="#chevron"/></svg>
+        </label>
+        <button id="reset" class="plain" hidden>Reset view</button>
+        <span id="showing" role="status"></span>
+      </div>
+      <table>
+        <caption class="sr">Inventory sorted by column. Select a header to change the order.</caption>
+        <thead><tr>
+          <th scope="col" data-sort="name" aria-sort="ascending"><button>Name <svg><use href="#arrow"/></svg></button></th>
+          <th scope="col" data-sort="path"><button>Relative path <svg><use href="#sort"/></svg></button></th>
+          <th scope="col" data-sort="kind"><button>Type <svg><use href="#sort"/></svg></button></th>
+          <th scope="col" data-sort="size"><button>Size <svg><use href="#sort"/></svg></button></th>
+          <th scope="col" data-sort="modified"><button>Modified <svg><use href="#sort"/></svg></button></th>
+        </tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+      <div id="empty"><svg><use href="#list"/></svg><span>No files added yet</span></div>
+      <nav id="pages" hidden aria-label="Inventory pages">
+        <span id="range"></span>
+        <button id="prev">Previous</button><button id="next">Next</button>
+      </nav>
+    </section>
+  </main>
+  <dialog id="instructions" aria-labelledby="helpTitle">
+    <div class="bar"><h2 id="helpTitle">How it works</h2><button class="plain" aria-label="Close guide" autofocus><svg><use href="#x"/></svg></button></div>
+    <h3>Add files or folders</h3>
+    <p>Choose or drop items to append them. Folder selections include subfolders and preserve relative paths. Individual files show just their name. Selecting the same files twice adds them twice.</p>
+    <h3>Review your inventory</h3>
+    <p>Press <kbd>/</kbd> to search. Select a media total to filter by type, or choose a format to narrow by extension. Change the sort order with a column heading or the mobile sort menu. Reset view keeps your files.</p>
+    <h3>Export matching files</h3>
+    <p>CSV includes every matching page in sort order, with exact bytes and UTC dates. The table uses decimal sizes and local time. Risky spreadsheet text gets a leading apostrophe. Review names and paths before sharing.</p>
+    <h3>Local only</h3>
+    <p>Your browser may say “Upload” when selecting a folder. This app only lists metadata in memory. Nothing is sent or saved automatically. Clearing or reloading forgets the list and leaves the originals untouched.</p>
+  </dialog>
+  <dialog id="confirmation" aria-labelledby="confirmTitle" aria-describedby="warning">
+    <h2 id="confirmTitle">Clear inventory?</h2>
+    <p id="warning"></p>
+    <div class="actions"><button id="keep" autofocus>Cancel</button><button class="danger" id="confirm">Clear all</button></div>
+  </dialog>
+</body>
+</html>
